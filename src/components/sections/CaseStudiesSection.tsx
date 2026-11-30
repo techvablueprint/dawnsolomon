@@ -107,7 +107,7 @@ export function CaseStudiesSection() {
           <div className="mt-8 grid gap-6 border-t border-border/60 pt-6 sm:grid-cols-2">
             <section>
               <h4 className="mb-2 text-sm font-semibold uppercase text-primary">Tools</h4>
-              <p className="text-muted-foreground">WordPress, Yoast SEO, Redirection, Google Search Console</p>
+              <p className="text-muted-foreground">WordPress, Yoast SEO, Redirection, Google Search Console, Screaming Frog, Ahrefs</p>
             </section>
             <section>
               <h4 className="mb-2 text-sm font-semibold uppercase text-primary">Status</h4>
