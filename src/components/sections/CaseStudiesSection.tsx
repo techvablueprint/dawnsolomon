@@ -1,12 +1,3 @@
-import faqSectionImage from "@/assets/projects/portfolio-faq-section.png.asset.json";
-import quickAnswerImage from "@/assets/projects/portfolio-quick-answer.png.asset.json";
-import yoastImage from "@/assets/projects/portfolio-yoast-green.png.asset.json";
-import redirectsImage from "@/assets/projects/portfolio-301-redirects.png.asset.json";
-
-const assetBaseUrl = import.meta.env.DEV
-  ? "https://id-preview--f2d73e63-d1e7-42df-960c-04f787d3205c.lovable.app"
-  : "";
-
 export function CaseStudiesSection() {
   return (
     <section id="case-studies" className="relative overflow-hidden py-20 lg:py-32">
@@ -52,7 +43,7 @@ export function CaseStudiesSection() {
             <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
               <figure>
                 <img
-                  src={`${assetBaseUrl}${faqSectionImage.url}`}
+                  src="/case-study/portfolio-faq-section.png"
                   alt="Frequently asked questions section example"
                   className="h-auto w-full rounded-md border border-border/60"
                 />
@@ -62,7 +53,7 @@ export function CaseStudiesSection() {
               </figure>
               <figure>
                 <img
-                  src={`${assetBaseUrl}${quickAnswerImage.url}`}
+                  src="/case-study/portfolio-quick-answer.png"
                   alt="Quick answer content example"
                   className="h-auto w-full rounded-md border border-border/60"
                 />
@@ -72,7 +63,7 @@ export function CaseStudiesSection() {
               </figure>
               <figure>
                 <img
-                  src={`${assetBaseUrl}${yoastImage.url}`}
+                  src="/case-study/portfolio-yoast-green.png"
                   alt="Yoast SEO and readability rated Good"
                   className="h-auto w-full rounded-md border border-border/60"
                 />
@@ -82,7 +73,7 @@ export function CaseStudiesSection() {
               </figure>
               <figure>
                 <img
-                  src={`${assetBaseUrl}${redirectsImage.url}`}
+                  src="/case-study/portfolio-301-redirects.png"
                   alt="301 redirects list"
                   className="h-auto w-full rounded-md border border-border/60"
                 />
