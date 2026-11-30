@@ -81,6 +81,26 @@ export function CaseStudiesSection() {
                   301 redirects set up to consolidate overlapping pages and fix old URLs (client details blurred)
                 </figcaption>
               </figure>
+              <figure>
+                <img
+                  src="/case-study/portfolio-gsc-opportunities.png"
+                  alt="Search Console table showing high impressions and low clicks"
+                  className="h-auto w-full rounded-md border border-border/60"
+                />
+                <figcaption className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  Search Console data used to find searches with high impressions and few clicks (queries hidden)
+                </figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="/case-study/portfolio-schema-valid.png"
+                  alt="Schema Markup Validator result with no errors"
+                  className="h-auto w-full rounded-md border border-border/60"
+                />
+                <figcaption className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  Homepage structured data passing the Schema Markup Validator with 0 errors and 0 warnings
+                </figcaption>
+              </figure>
             </div>
           </section>
 
