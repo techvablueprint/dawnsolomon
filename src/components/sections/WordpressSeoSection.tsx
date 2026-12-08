@@ -1,12 +1,34 @@
 import React, { useState } from "react";
-import { ExternalLink, Search, Sparkles, TrendingUp, Globe } from "lucide-react";
+import {
+  BarChart3,
+  ExternalLink,
+  FileText,
+  Gauge,
+  Globe,
+  KeyRound,
+  Link2,
+  MapPin,
+  PenLine,
+  Search,
+  Settings,
+  Sparkles,
+  Target,
+  TrendingUp,
+  Type,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { useInView } from "@/hooks/useInView";
 import firstCallGarageDoors from "@/assets/projects/first-call-garage-doors.png";
 import poshDeluxe from "@/assets/projects/posh-deluxe.png";
 import websitePerformanceSeo from "@/assets/projects/website-performance-seo.png";
+import ahrefsLogo from "@/assets/tools/ahrefs.png";
+import semrushLogo from "@/assets/tools/semrush.svg";
+import googleSearchConsoleLogo from "@/assets/tools/googlesearchconsole.svg";
+import rankMathLogo from "@/assets/tools/rankmath.svg";
+import wordpressLogo from "@/assets/tools/wordpress.png";
 
 
 
@@ -90,6 +112,28 @@ const seoProjects: SeoProject[] = [
   },
 ];
 
+const seoSkills = [
+  { name: "On-Page SEO", icon: Search },
+  { name: "Technical SEO", icon: Settings },
+  { name: "Off-Page SEO", icon: Link2 },
+  { name: "Keyword Research", icon: KeyRound },
+  { name: "Competitor Gap Analysis", icon: Target },
+  { name: "Title Tags & Meta Description Optimization", icon: Type },
+  { name: "SEO Content Writing", icon: PenLine },
+  { name: "Google Business Profile Optimization", icon: MapPin },
+  { name: "Keyword Tracking & Reporting", icon: TrendingUp },
+  { name: "WordPress Optimization", icon: Gauge },
+  { name: "AEO & GEO", icon: Sparkles },
+];
+
+const seoTools = [
+  { name: "Ahrefs", logo: ahrefsLogo },
+  { name: "Semrush", logo: semrushLogo },
+  { name: "Google Search Console", logo: googleSearchConsoleLogo },
+  { name: "Rank Math", logo: rankMathLogo },
+  { name: "WordPress", logo: wordpressLogo },
+];
+
 export function WordpressSeoSection() {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [activeProject, setActiveProject] = useState<SeoProject | null>(null);
@@ -129,6 +173,62 @@ export function WordpressSeoSection() {
           <p className="text-muted-foreground max-w-2xl mx-auto">
             A dedicated space for my WordPress builds and SEO case studies — new projects will be added here soon.
           </p>
+        </div>
+
+        <div className="mb-16 grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(16rem,0.8fr)]">
+          <section aria-labelledby="seo-skills-heading" className="min-w-0">
+            <div className="mb-5 flex items-center gap-3 border-b border-border/60 pb-4">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
+                <FileText className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <h3 id="seo-skills-heading" className="text-xl font-semibold text-foreground">
+                SEO Skills &amp; Expertise
+              </h3>
+            </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {seoSkills.map(({ name, icon: Icon }) => (
+                <Badge
+                  key={name}
+                  variant="outline"
+                  className="h-auto min-h-10 w-full min-w-0 justify-start gap-2 whitespace-normal rounded-md border-primary/15 bg-card/45 px-3 py-2 text-left text-xs font-medium leading-snug text-foreground transition-colors hover:border-primary/35 hover:bg-primary/10 sm:text-sm"
+                >
+                  <Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                  <span className="min-w-0 break-words">{name}</span>
+                </Badge>
+              ))}
+            </div>
+          </section>
+
+          <section aria-labelledby="seo-tools-heading" className="min-w-0 lg:border-l lg:border-border/60 lg:pl-8">
+            <div className="mb-5 flex items-center gap-3 border-b border-border/60 pb-4">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
+                <Gauge className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <h3 id="seo-tools-heading" className="text-xl font-semibold text-foreground">
+                SEO Tools I Use
+              </h3>
+            </div>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-2">
+              {seoTools.map((tool) => (
+                <figure
+                  key={tool.name}
+                  className="min-w-0 rounded-lg border border-border/60 bg-card/45 p-3 text-center transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:bg-primary/5"
+                >
+                  <div className="flex h-12 items-center justify-center rounded-md bg-foreground/90 px-2">
+                    <img
+                      src={tool.logo}
+                      alt={`${tool.name} logo`}
+                      className="h-8 max-w-full object-contain"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption className="mt-2 text-xs font-medium leading-snug text-muted-foreground">
+                    {tool.name}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
         </div>
 
         {/* Cards */}
