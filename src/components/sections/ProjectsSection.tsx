@@ -93,6 +93,15 @@ const projectInsights: Record<string, { benefits: string[]; outcomes: string[] }
       "A repeatable system the business can scale with paid ads.",
     ],
   },
+  "sample-coffee-abandoned-cart": {
+    benefits: [
+      "Wins back possible sales by reminding shoppers who were close to buying",
+      "Saves time because follow-ups run without manual work",
+      "Stops reminders once the order is completed",
+      "Invites shoppers to reply with questions",
+    ],
+    outcomes: [],
+  },
 };
 
 // Brand logos
@@ -348,6 +357,11 @@ export function ProjectsSection() {
                       as="h3"
                       className="font-bold text-lg mb-2 text-foreground"
                     />
+                    {project.note && (
+                      <p className="text-xs text-muted-foreground mb-2">
+                        {project.note}
+                      </p>
+                    )}
                     <EditableText
                       value={project.description}
                       onChange={(v) =>
@@ -359,30 +373,34 @@ export function ProjectsSection() {
                     />
 
                     {/* Tags */}
-                    <div className="flex flex-wrap gap-2 mt-3">
-                      {project.tags.map((tag, i) => (
-                        <span
-                          key={i}
-                          className="text-xs px-2 py-1 rounded-md bg-primary/10 text-primary/80"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+                    {project.tags.length > 0 && (
+                      <div className="flex flex-wrap gap-2 mt-3">
+                        {project.tags.map((tag, i) => (
+                          <span
+                            key={i}
+                            className="text-xs px-2 py-1 rounded-md bg-primary/10 text-primary/80"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
 
                     {/* Stats */}
-                    <div className="grid grid-cols-2 gap-3 mt-4 pt-3 border-t border-border/30">
-                      {project.stats.map((stat, i) => (
-                        <div key={i} className="text-center">
-                          <p className="text-base font-bold text-foreground">
-                            {stat.value}
-                          </p>
-                          <p className="text-xs text-muted-foreground">
-                            {stat.label}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
+                    {project.stats.length > 0 && (
+                      <div className="grid grid-cols-2 gap-3 mt-4 pt-3 border-t border-border/30">
+                        {project.stats.map((stat, i) => (
+                          <div key={i} className="text-center">
+                            <p className="text-base font-bold text-foreground">
+                              {stat.value}
+                            </p>
+                            <p className="text-xs text-muted-foreground">
+                              {stat.label}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
@@ -485,11 +503,32 @@ export function ProjectsSection() {
               )}
 
               <div className="p-6 md:p-8">
-                <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
-                  {selectedProject.description}
-                </p>
+                {selectedProject.solution ? (
+                  <div className="space-y-3 mb-6 text-sm text-muted-foreground leading-relaxed">
+                    <p>
+                      <span className="font-semibold text-foreground">Problem: </span>
+                      {selectedProject.description}
+                    </p>
+                    <p>
+                      <span className="font-semibold text-foreground">Solution: </span>
+                      {selectedProject.solution}
+                    </p>
+                    {selectedProject.note && <p>{selectedProject.note}</p>}
+                  </div>
+                ) : (
+                  <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
+                    {selectedProject.description}
+                  </p>
+                )}
 
-                <div className="grid md:grid-cols-2 gap-6 mb-6">
+                <div
+                  className={cn(
+                    "grid gap-6 mb-6",
+                    (projectInsights[selectedProject.id]?.outcomes.length ?? 0) > 0
+                      ? "md:grid-cols-2"
+                      : "grid-cols-1"
+                  )}
+                >
                   <div className="rounded-xl border border-primary/15 bg-primary/5 p-5">
                     <div className="flex items-center gap-2 mb-3">
                       <Sparkles className="w-5 h-5 text-primary" />
@@ -505,20 +544,22 @@ export function ProjectsSection() {
                     </ul>
                   </div>
 
-                  <div className="rounded-xl border border-secondary/20 bg-secondary/5 p-5">
-                    <div className="flex items-center gap-2 mb-3">
-                      <TrendingUp className="w-5 h-5 text-secondary" />
-                      <h4 className="font-semibold">The output for their website</h4>
+                  {(projectInsights[selectedProject.id]?.outcomes.length ?? 0) > 0 && (
+                    <div className="rounded-xl border border-secondary/20 bg-secondary/5 p-5">
+                      <div className="flex items-center gap-2 mb-3">
+                        <TrendingUp className="w-5 h-5 text-secondary" />
+                        <h4 className="font-semibold">The output for their website</h4>
+                      </div>
+                      <ul className="space-y-2 text-sm text-muted-foreground">
+                        {(projectInsights[selectedProject.id]?.outcomes ?? []).map((o, i) => (
+                          <li key={i} className="flex gap-2">
+                            <span className="text-secondary mt-1">•</span>
+                            <span>{o}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                    <ul className="space-y-2 text-sm text-muted-foreground">
-                      {(projectInsights[selectedProject.id]?.outcomes ?? []).map((o, i) => (
-                        <li key={i} className="flex gap-2">
-                          <span className="text-secondary mt-1">•</span>
-                          <span>{o}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  )}
                 </div>
 
                 {selectedProject.link && (

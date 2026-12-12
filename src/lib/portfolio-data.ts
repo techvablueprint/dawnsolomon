@@ -48,6 +48,8 @@ export interface PortfolioData {
       id: string;
       title: string;
       description: string;
+      note?: string;
+      solution?: string;
       category: string;
       tags: string[];
       stats: Array<{ label: string; value: string }>;
@@ -247,6 +249,18 @@ export const defaultPortfolioData: PortfolioData = {
           { label: "No-Shows", value: "↓" },
         ],
         image: "/projects/hvac-booking-update.png",
+      },
+      {
+        id: "sample-coffee-abandoned-cart",
+        title: "Sample Project: Abandoned Cart Recovery for a Coffee Store",
+        description:
+          "Shoppers add coffee to their cart, then leave before paying. Following up by hand takes time and is easy to forget.",
+        note: "Daybreak Coffee Co. is a fictional brand created for this sample.",
+        solution:
+          "An automated follow-up in GoHighLevel: an email after 1 hour, a text 1 day later, and a last email 2 days after that.",
+        category: "Sample Project",
+        tags: [],
+        stats: [],
       },
     ],
   },
