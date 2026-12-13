@@ -315,8 +315,17 @@ export function ProjectsSection() {
                     <div className="relative w-full h-56 overflow-hidden">
                       <img
                         src={project.image}
-                        alt={project.title}
-                        className="w-full h-full object-cover object-top"
+                        alt={
+                          project.id === "sample-coffee-abandoned-cart"
+                            ? "Sample abandoned cart recovery workflow in GoHighLevel"
+                            : project.title
+                        }
+                        className={cn(
+                          "w-full h-full object-top",
+                          project.id === "sample-coffee-abandoned-cart"
+                            ? "object-contain"
+                            : "object-cover"
+                        )}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
                       {isActive && (
@@ -496,7 +505,11 @@ export function ProjectsSection() {
                 <div className="relative w-full max-h-[420px] overflow-hidden bg-muted border-b border-border/40">
                   <img
                     src={selectedProject.image}
-                    alt={selectedProject.title}
+                    alt={
+                      selectedProject.id === "sample-coffee-abandoned-cart"
+                        ? "Sample abandoned cart recovery workflow in GoHighLevel"
+                        : selectedProject.title
+                    }
                     className="w-full h-auto object-contain"
                   />
                 </div>

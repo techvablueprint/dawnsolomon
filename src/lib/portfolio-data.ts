@@ -261,6 +261,7 @@ export const defaultPortfolioData: PortfolioData = {
         category: "Sample Project",
         tags: [],
         stats: [],
+        image: "/projects/abandoned-cart-recovery-workflow.jpg",
       },
     ],
   },
